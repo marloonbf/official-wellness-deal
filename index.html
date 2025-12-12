@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vivalis – Quick info before the official offer</title>
+
+  <style>
+    :root{
+      --accent:#e11d48;
+      --accent-dark:#be123c;
+      --bg-soft:#f9fafb;
+      --text-main:#111827;
+      --text-muted:#4b5563;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      background:var(--bg-soft);
+      color:var(--text-main);
+      padding:16px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:0 auto;
+      background:#fff;
+      padding:22px 18px 26px;
+      border-radius:14px;
+      box-shadow:0 10px 30px rgba(15,23,42,.12);
+    }
+
+    .top-tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#9f1239;
+      background:#ffe4e6;
+      padding:4px 10px;
+      border-radius:999px;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .top-dot{
+      width:8px;height:8px;border-radius:999px;background:var(--accent);
+    }
+
+    h1{font-size:24px;margin-bottom:6px}
+
+    .subtitle{
+      font-size:14px;
+      color:var(--text-muted);
+      margin-bottom:14px;
+      line-height:1.45;
+    }
+
+    .timer-bar{
+      font-size:13px;
+      background:#fef2f2;
+      border-radius:10px;
+      padding:8px 10px;
+      color:#b91c1c;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      margin-bottom:14px;
+    }
+
+    .timer-label{font-weight:600}
+    .timer-value{font-weight:700}
+
+    .content-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+      gap:18px;
+      align-items:center;
+    }
+
+    @media (max-width:780px){
+      .content-grid{grid-template-columns:1fr}
+    }
+
+    .img-box{display:flex;justify-content:center}
+
+    .img-box img{
+      max-width:260px;
+      width:100%;
+      border-radius:12px;
+    }
+
+    .benefits-title{
+      font-size:15px;
+      font-weight:600;
+      margin-bottom:6px;
+    }
+
+    .benefits{
+      list-style:none;
+      padding-left:0;
+      margin-bottom:14px;
+    }
+
+    .benefits li{
+      font-size:14px;
+      margin-bottom:6px;
+      padding-left:18px;
+      position:relative;
+      color:var(--text-main);
+      line-height:1.4;
+    }
+
+    .benefits li::before{
+      content:"✔";
+      position:absolute;
+      left:0;top:0;
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    .btn{
+      display:block;
+      width:100%;
+      padding:13px 16px;
+      border-radius:999px;
+      border:none;
+      text-align:center;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      margin-top:10px;
+      transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+    }
+
+    @keyframes pulse-cta{
+      0%{transform:translateY(0) scale(1); box-shadow:0 12px 25px rgba(225,29,72,.45)}
+      50%{transform:translateY(-1px) scale(1.02); box-shadow:0 18px 30px rgba(225,29,72,.6)}
+      100%{transform:translateY(0) scale(1); box-shadow:0 12px 25px rgba(225,29,72,.45)}
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      animation:pulse-cta 1.8s ease-in-out infinite;
+    }
+
+    .btn-primary:hover{background:var(--accent-dark)}
+
+    .btn-secondary{
+      background:#111827;
+      color:#fff;
+    }
+
+    .btn-secondary:hover{background:#020617}
+
+    .disclaimer{
+      font-size:12px;
+      color:#6b7280;
+      margin-top:14px;
+      line-height:1.45;
+    }
+
+    .soft-proof{
+      font-size:12px;
+      color:#4b5563;
+      margin-top:10px;
+      text-align:center;
+      line-height:1.45;
+    }
+
+    .soft-proof span{
+      font-weight:600;
+      color:#b91c1c;
+    }
+
+    /* COOKIE BANNER */
+    #cookie-banner{
+      position:fixed;
+      bottom:0;left:0;
+      width:100%;
+      background:#f3f4f6;
+      border-top:1px solid #e5e7eb;
+      padding:10px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-family:system-ui,sans-serif;
+      font-size:13px;
+      z-index:9998;
+      gap:10px;
+    }
+
+    #cookie-banner button{
+      padding:8px 14px;
+      background:var(--accent);
+      border:none;
+      border-radius:999px;
+      color:#fff;
+      font-weight:600;
+      cursor:pointer;
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    @media (max-width:640px){
+      #cookie-banner{flex-direction:column;align-items:flex-start}
+      #cookie-banner button{width:100%;text-align:center}
+    }
+
+    /* EXIT POPUP */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,.65);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+    }
+
+    .exit-modal{
+      max-width:360px;
+      width:100%;
+      background:#fff;
+      border-radius:14px;
+      padding:18px 16px 16px;
+      box-shadow:0 20px 40px rgba(15,23,42,.4);
+    }
+
+    .exit-title{
+      font-size:16px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+
+    .exit-text{
+      font-size:13px;
+      color:#4b5563;
+      margin-bottom:12px;
+      line-height:1.45;
+    }
+
+    .exit-row{
+      display:flex;
+      gap:8px;
+      margin-top:4px;
+    }
+
+    .exit-btn-main{
+      flex:1;
+      padding:9px 10px;
+      border-radius:999px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .exit-btn-secondary{
+      padding:9px 10px;
+      border-radius:999px;
+      border:1px solid #e5e7eb;
+      background:#f9fafb;
+      font-size:12px;
+      color:#4b5563;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="top-tag">
+      <span class="top-dot"></span>
+      Quick info before the official page
+    </div>
+
+    <h1>Vivalis – A daily wellness supplement many men add to their routine</h1>
+
+    <p class="subtitle">
+      Before visiting the provider’s official website, take a quick look at this summary to see whether Vivalis
+      fits your personal wellness routine.
+    </p>
+
+    <div class="timer-bar">
+      <span class="timer-label">Next page refresh in:</span>
+      <span id="timer" class="timer-value">09:59</span>
+    </div>
+
+    <div class="content-grid">
+      <div>
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px; line-height:1.45;">
+          Vivalis is a dietary supplement designed to support a balanced lifestyle. Many people prefer supplements
+          that are easy to include in a daily routine, alongside good sleep, nutrition, and healthy habits.
+        </p>
+
+        <p class="benefits-title">What customers often like about Vivalis:</p>
+        <ul class="benefits">
+          <li>Simple format that can fit into a daily routine.</li>
+          <li>Intended as a lifestyle supplement (not a medicine).</li>
+          <li>Official provider page includes details on ordering, shipping, and payment options.</li>
+          <li>Order directly through the official website form.</li>
+        </ul>
+
+        <a
+          class="btn btn-primary"
+          id="main-cta"
+          href="https://govivalis.com/tsl-main-bg/?aff_id=278775"
+        >
+          View the official Vivalis offer
+        </a>
+
+        <a
+          class="btn btn-secondary"
+          href="https://govivalis.com/tsl-main-bg/?aff_id=278775"
+        >
+          Go to the provider’s page
+        </a>
+      </div>
+
+      <div class="img-box">
+        <img src="./bottle3.webp" alt="Vivalis bottle" />
+      </div>
+    </div>
+
+    <p class="soft-proof">
+      <span>Note:</span> Vivalis is a dietary supplement, not a drug. Full details about ingredients, directions,
+      pricing, shipping, and payment are shown on the official provider website.
+    </p>
+
+    <p class="disclaimer">
+      This page is for informational/advertorial purposes. Individual experiences may vary. This product is not intended
+      to diagnose, treat, cure, or prevent any disease. If you have a medical condition or take medication, consult a
+      qualified healthcare professional before using any dietary supplement.
+    </p>
+  </div>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner">
+    <span>
+      We use cookies to improve your experience. By continuing, you agree to our cookie policy.
+    </span>
+    <button
+      onclick="
+        document.getElementById('cookie-banner').style.display='none';
+        window.location.href='https://govivalis.com/tsl-main-bg/?aff_id=278775';
+      "
+    >
+      Accept & continue
+    </button>
+  </div>
+
+  <!-- EXIT INTENT POPUP -->
+  <div class="overlay" id="exit-overlay">
+    <div class="exit-modal">
+      <div class="exit-title">Before you go…</div>
+      <div class="exit-text">
+        The official page shows the full details (price, shipping, and payment options). Want to view the offer now?
+      </div>
+      <div class="exit-row">
+        <button
+          class="exit-btn-main"
+          onclick="window.location.href='https://govivalis.com/tsl-main-bg/?aff_id=278775';"
+        >
+          Yes, show me
+        </button>
+        <button
+          class="exit-btn-secondary"
+          onclick="document.getElementById('exit-overlay').style.display='none';"
+        >
+          Not now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple countdown 09:59
+    (function () {
+      const timerEl = document.getElementById("timer");
+      let totalSeconds = 9 * 60 + 59;
+
+      function updateTimer() {
+        if (!timerEl) return;
+        if (totalSeconds <= 0) {
+          timerEl.textContent = "00:00";
+          return;
+        }
+        const m = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+        const s = String(totalSeconds % 60).padStart(2, "0");
+        timerEl.textContent = m + ":" + s;
+        totalSeconds--;
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+
+    // Exit intent (desktop) + delayed popup (mobile)
+    (function () {
+      const overlay = document.getElementById("exit-overlay");
+      const mainCta = document.getElementById("main-cta");
+      let popupShown = false;
+      let clickedMain = false;
+
+      if (mainCta) {
+        mainCta.addEventListener("click", function () {
+          clickedMain = true;
+        });
+      }
+
+      document.addEventListener("mouseout", function (e) {
+        if (popupShown || clickedMain) return;
+        if (!e.toElement && !e.relatedTarget && e.clientY <= 0) {
+          overlay.style.display = "flex";
+          popupShown = true;
+        }
+      });
+
+      setTimeout(function () {
+        if (!popupShown && !clickedMain && overlay) {
+          overlay.style.display = "flex";
+          popupShown = true;
+        }
+      }, 20000);
+    })();
+  </script>
+  <script defer src="https://cod.raadsoficial.com/code/8167-a795c0e5-7ae6-4c42-bf3a-f98bdc3256ca"></script>
+</body>
+</html>
